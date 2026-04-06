@@ -177,7 +177,7 @@ body.no-scroll { overflow: hidden; }
 /* Hero Section */
 .hero {
   height: 100vh;
-  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1548625361-00bc19069502?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/hero.png') center/cover no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
