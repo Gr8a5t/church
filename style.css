@@ -94,7 +94,7 @@ img {
 
 /* --- Section Utilities --- */
 section {
-  padding: var(--section-padding);
+  padding: 80px 5%; /* Reduced from 100px to tighten layout */
 }
 
 .section-tag {
@@ -111,6 +111,7 @@ section {
   color: var(--primary);
   font-size: 24px;
   margin-bottom: 20px;
+  line-height: 1.2;
 }
 
 /* Navigation */
@@ -129,7 +130,37 @@ header {
 header.scrolled {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(15px);
   padding: 15px 5%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+header.deep-scrolled {
+  background: transparent!important;
+  backdrop-filter: none !important;
+  border: none !important;
+}
+
+header.deep-scrolled .logo,
+header.deep-scrolled .header-right {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+header.deep-scrolled .nav-links {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 5px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
 }
 
 .header-right {
@@ -148,6 +179,21 @@ header.scrolled {
   font-size: 13px;
   font-weight: 500;
   text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+/* State 3: Active Pill highlight */
+header.deep-scrolled .nav-links a.active {
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+/* State 2: Active text highlight (no pill background) */
+header.scrolled:not(.deep-scrolled) .nav-links a.active {
+  color: var(--primary);
 }
 
 /* Mobile Menu Toggle */
@@ -176,14 +222,46 @@ body.no-scroll { overflow: hidden; }
 
 /* Hero Section */
 .hero {
-  height: 100vh;
-  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/hero.png') center/cover no-repeat;
+  min-height: 100vh; /* Restore full height for spacing */
+  position: relative;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1580243152089-98da42694285?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 0 10%;
+  align-items: center;
   color: white;
+  overflow: hidden;
+  padding: 100px 0;
+}
+
+.hero-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-green-shape {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 380px;
+  height: 320px;
+  background: #364F41; /* Muted forest green from mockup */
+  border-top-left-radius: 15rem;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 30px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 700px;
+  padding-top: 100px; /* Added to bring content down from nav */
+  padding-bottom: 80px;
 }
 
 .hero h1 {
@@ -193,8 +271,8 @@ body.no-scroll { overflow: hidden; }
 }
 
 .hero h1 span {
-  color: var(--primary);
-  display: block;
+  color: #EB5E28; /* Bright golden yellow from mockup */
+  display: inline; /* Changed to inline to follow Br line break */
 }
 
 .hero p {
@@ -210,23 +288,23 @@ body.no-scroll { overflow: hidden; }
 
 /* Floating Sunday Tag */
 .sunday-floating {
-  position: absolute;
-  right: 5%;
-  bottom: 10%;
-  background: var(--bg-white);
-  padding: 30px;
-  color: var(--text-dark);
-  text-align: center;
-  border-radius: 4px;
+  background: transparent;
+  padding: 0;
+  color: white;
+  text-align: right;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 10;
 }
 
-.sunday-floating h3 { font-size: 40px; margin-top: 5px; }
+.sunday-floating h3 { font-size: 50px; margin-top: 5px; line-height: 1; }
 
 /* Welcome Section */
 .welcome {
   display: flex;
-  gap: 60px;
+  gap: 80px;
   align-items: center;
+  padding: 100px 5%;
 }
 
 .welcome-img-stack {
@@ -235,21 +313,21 @@ body.no-scroll { overflow: hidden; }
 }
 
 .img-main {
-  width: 80%;
-  height: 450px;
+  width: 90%;
+  height: 500px;
   object-fit: cover;
   border-radius: var(--border-radius);
 }
 
 .img-sub {
   position: absolute;
-  bottom: -40px;
+  bottom: -30px;
   right: 0;
-  width: 50%;
-  height: 250px;
+  width: 55%;
+  height: 280px;
   object-fit: cover;
   border-radius: var(--border-radius);
-  border: 10px solid var(--bg-light);
+  border: 12px solid var(--bg-light);
 }
 
 .welcome-content {
@@ -347,7 +425,7 @@ body.no-scroll { overflow: hidden; }
 /* Countdown Section */
 .countdown-section {
   padding: 80px 0;
-  background: linear-gradient(rgba(26,26,26,0.9), rgba(26,26,26,0.9)), url('https://images.unsplash.com/photo-1548625361-00bc19069502?q=80&w=2000') center/cover;
+  background: linear-gradient(rgba(26,26,26,0.9), rgba(26,26,26,0.9)), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover;
   color: white;
   text-align: center;
 }
@@ -363,18 +441,97 @@ body.no-scroll { overflow: hidden; }
 .timer-item span { text-transform: uppercase; font-size: 12px; opacity: 0.7; }
 
 /* Pastors Section */
+.pastors-section {
+  display: flex;
+  gap: 60px;
+  padding: 120px 5%;
+  align-items: center;
+}
+
+.pastors-sidebar {
+  flex: 0 0 300px;
+}
+
+.pastor-badge {
+  background: #000;
+  color: #fff;
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.pastors-title {
+  font-size: 60px;
+  line-height: 0.9;
+  margin-bottom: 30px;
+  color: #1a1a1a;
+}
+
+.pastors-title span {
+  color: #EB5E28;
+}
+
+.pastors-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.05em;
+}
+
 .pastors-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 20px;
+}
+
+.pastor-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 450px;
 }
 
 .pastor-card img {
   width: 100%;
-  height: 400px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 20px;
+  transition: transform 0.6s ease;
+  margin-bottom: 0; /* Override previous margin */
+}
+
+.pastor-card:hover img {
+  transform: scale(1.05);
+}
+
+.pastor-info {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 40px 20px 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.pastor-info h4 {
+  font-size: 20px;
+  margin-bottom: 4px;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.pastor-info p {
+  font-size: 10px;
+  font-weight: 700;
+  color: #EB5E28;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* Footer */
@@ -395,7 +552,9 @@ footer {
 
 /* --- Responsive Refinements --- */
 @media (max-width: 1024px) {
-  .pastors-grid, .footer-grid, .ministry-grid { grid-template-columns: repeat(2, 1fr); }
+  .pastors-section { flex-direction: column; text-align: center; padding: 80px 5%; }
+  .pastors-sidebar { flex: 1; margin-bottom: 40px; }
+  .pastors-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
   .about-split { grid-template-columns: 1fr; }
   .hero h1 { font-size: 60px; }
 }
@@ -429,9 +588,38 @@ footer {
 
   /* Hero */
   .hero {
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 0 5%;
+    padding: 100px 5% 0;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .hero-wrapper {
+    flex-direction: column;
+    padding-top: 100px;
+  }
+
+  .hero-green-shape {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    padding: 30px;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .sunday-floating {
+    text-align: center;
+  }
+
+  .hero-content {
+    margin-bottom: 30px;
   }
 
   .hero h1 { font-size: 40px; }
@@ -440,9 +628,9 @@ footer {
     position: relative;
     right: auto;
     bottom: auto;
-    margin-top: 40px;
     width: 100%;
     max-width: 300px;
+    margin-top: 20px;
   }
 
   /* Welcome Section */
@@ -450,10 +638,11 @@ footer {
     flex-direction: column;
     gap: 40px;
     text-align: center;
+    padding: 60px 5%;
   }
 
-  .img-main { width: 100%; }
-  .img-sub { width: 60%; bottom: -20px; }
+  .img-main { width: 100%; height: 350px; }
+  .img-sub { width: 60%; height: 200px; bottom: -20px; }
 
   /* Other Sections */
   .ministry-grid, .pastors-grid, .footer-grid {

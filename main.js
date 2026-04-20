@@ -25,14 +25,44 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// 2. Sticky Header Effect
+// 2. Multi-State Sticky Header & ScrollSpy
 window.addEventListener('scroll', () => {
   const header = document.querySelector('header');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section');
+  const heroHeight = document.querySelector('.hero').offsetHeight;
+  
+  // State 1: Transparent (Default)
+  // State 2: Scrolled (Dark Bar)
   if (window.scrollY > 50) {
     header.classList.add('scrolled');
   } else {
-    header.classList.remove('scrolled');
+    header.classList.remove('scrolled', 'deep-scrolled');
   }
+
+  // State 3: Deep Scrolled (Floating Pill)
+  if (window.scrollY > heroHeight * 0.8) {
+    header.classList.add('deep-scrolled');
+  } else {
+    header.classList.remove('deep-scrolled');
+  }
+
+  // ScrollSpy logic
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href').includes(current)) {
+      a.classList.add('active');
+    }
+  });
 });
 
 // 3. Simple Scroll Reveal Animation
