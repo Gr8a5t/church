@@ -2,9 +2,22 @@
 
 // 1. Countdown Timer
 function updateCountdown() {
-  const endDate = new Date('2026-04-12T09:00:00').getTime(); // Set to next Sunday
-  const now = new Date().getTime();
-  const diff = endDate - now;
+  // Dynamically find the next upcoming Sunday at 9:00 AM
+  const now = new Date();
+  const nextSunday = new Date(now);
+  const dayOfWeek = now.getDay(); // 0 = Sunday
+  const daysUntilSunday = dayOfWeek === 0 ? 7 : 7 - dayOfWeek;
+  nextSunday.setDate(now.getDate() + daysUntilSunday);
+  nextSunday.setHours(9, 0, 0, 0);
+
+  // If today is Sunday but service hasn't started yet, use today
+  if (dayOfWeek === 0 && now.getHours() < 9) {
+    nextSunday.setDate(now.getDate());
+  }
+
+  const endDate = nextSunday.getTime();
+  const nowTime = now.getTime();
+  const diff = endDate - nowTime;
 
   if (diff < 0) {
     document.querySelector('.timer').innerHTML = '<h2>SERVICE IN PROGRESS</h2>';
